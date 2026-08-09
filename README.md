@@ -1,3 +1,5 @@
+
+
 ## 定制化、高可用前台样式处理方案
 
 企业级项目下 css 处理痛点
@@ -394,7 +396,7 @@ const handleHeaderTheme = (item) => {
 <div class="bg-zinc-300 dark:bg-zinc-900"></div>
 ```
 
-其中跟随系统的主题变化，需要用到 [Window.matchMedia()](https://developer.mozilla.org/zh-CN/docs/Web/API/Window/matchMedia)，该方法接收一个 mediaQueryString（媒体查询解析的字符串），该字符串我们可以传递[prefers-color-scheme](https://developer.mozilla.org/zh-CN/docs/Web/CSS/@media/prefers-color-scheme),即 `window.matchMedia('(prefers-color-scheme: dark)')`方法即可返回一个[`MediaQueryList`](https://developer.mozilla.org/zh-CN/docs/Web/API/MediaQueryList)  对象。
+其中跟随系统的主题变化，需要用到 [Window.matchMedia()](https://developer.mozilla.org/zh-CN/docs/Web/API/Window/matchMedia)，该方法接收一个 mediaQueryString（媒体查询解析的字符串），该字符串我们可以传递[prefers-color-scheme](https://developer.mozilla.org/zh-CN/docs/Web/CSS/@media/prefers-color-scheme),即 `window.matchMedia('(prefers-color-scheme: dark)')`方法即可返回一个[`MediaQueryList`](https://developer.mozilla.org/zh-CN/docs/Web/API/Window/matchMedia)  对象。
 
 - 该对象存在一个[`change`事件](https://developer.mozilla.org/zh-CN/docs/Web/API/MediaQueryList/change_event)，可以监听系统主题发生变更。
 - 事件对象[`matches`属性](https://developer.mozilla.org/zh-CN/docs/Web/API/MediaQueryList/matches)可以判断为啥主题。（true: 深色主题，false: 浅色主题）。
@@ -730,7 +732,7 @@ const useItemLocation = () => {
 ## 长列表加载组件
 
 主要是通过监听底部 dom 是否出现在可视区域，然后做数据请求，处理一些特殊情况。使用到了
-[usevue 的 useIntersectionObserver api](http://www.vueusejs.com/core/useIntersectionObserver/) ，它就是简单了对 [IntersectionObserver api](https://developer.mozilla.org/zh-CN/docs/Web/API/IntersectionObserver)进行了封装，让我们更轻易地实现可见区域交叉监听。
+[VueUse 的 useIntersectionObserver API 接口](http://www.vueusejs.com/core/useIntersectionObserver/) ，它就是简单了对 [IntersectionObserver API](https://developer.mozilla.org/zh-CN/docs/Web/API/IntersectionObserver)进行了封装，让我们更轻易地实现可见区域交叉监听。
 
 这个 IntersectionObserver 以前写过一篇文章 [《如何判断元素是否在可视区域内呢？然后搞一些事情》](https://juejin.cn/post/7006521586836570126)介绍过，可以看看。
 
@@ -808,7 +810,7 @@ onUnmounted(() => {
 
 ## 自定义懒加载指令
 
-也是需要用到[usevue 的 useIntersectionObserver api](http://www.vueusejs.com/core/useIntersectionObserver/)，首先将 src 置空，当进入可视区域，我们就将 src 赋值回去。
+也是需要用到[VueUse 的 useIntersectionObserver API 接口](http://www.vueusejs.com/core/useIntersectionObserver/)，首先将 src 置空，当进入可视区域，我们就将 src 赋值回去。
 
 ```js
 import { useIntersectionObserver } from '@vueuse/core'
@@ -1113,7 +1115,7 @@ const handleDownload = (downloadPath) => {
 
 Opera 浏览器需要添加`o`前缀，使用`oRequestFullScreen()`和`oCancelFullScreen()`来实现。
 
-考虑到兼容性，我们可以使用`usevue`提供的[`useFullscreen` api](http://www.vueusejs.com/core/useFullscreen/)
+考虑到兼容性，我们可以使用`VueUse`提供的[`useFullscreen` api](http://www.vueusejs.com/core/useFullscreen/)
 
 ```js
 import { useFullscreen } from '@vueuse/core'
@@ -1407,7 +1409,7 @@ onMounted(() => {
 
 - [`URL.createObjectURL()`](https://developer.mozilla.org/zh-CN/docs/Web/API/URL/createObjectURL) 静态方法会创建一个 `DOMString`，其中包含一个表示参数中给出的对象的 URL。这个 URL 的生命周期和创建它的窗口中的 `document` 绑定。这个新的`URL` 对象表示指定的 `File` 对象或 `Blob` 对象。通过`URL.createObjectURL(blob)`可以获取当前文件的一个内存 URL。
 
-- [`FileReader.readAsDataURL(file)`](https://developer.mozilla.org/zh-CN/docs/Web/API/FileReader)，通过`FileReader.readAsDataURL(file)`可以获取一段`data:base64`的字符串。
+- [`FileReader.readAsDataURL(file)`](https://developer.mozilla.org/zh-CN/docs/Web/API/FileReader), 通过`FileReader.readAsDataURL(file)`可以获取一段`data:base64`的字符串。
 
 执行时机：
 
